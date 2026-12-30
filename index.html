@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Matemaatika 9. klass: tegurdamine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2312294B'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-style='italic' fill='white' text-anchor='middle'%3Ex%C2%B2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<noscript><p style="padding:24px">Rakendus vajab JavaScripti. Lülita see brauseris sisse.</p></noscript>
+<div id="avaleht" hidden></div>
+<div id="opi" hidden>
+  <header class="riba yla">
+    <a class="nupp lame" id="koju" href="#">Kõik teemad</a>
+    <h1 id="nimi"></h1>
+    <nav class="korval" aria-label="Eelmine ja järgmine ülesanne"><a class="nupp lame" id="eelmine"></a><a class="nupp lame" id="jargmine"></a></nav>
+  </header>
+  <main id="lava">
+    <section id="vasak" aria-label="Lahendus sammhaaval">
+      <div id="ylesanne"></div>
+      <ol id="sammud"></ol>
+    </section>
+    <section id="parem" aria-label="Lahendus pildis">
+      <p id="allkiri" aria-live="polite"></p>
+      <div id="klipp">
+        <img id="kaader" alt="">
+        <video muted playsinline preload="auto" tabindex="-1"></video>
+        <video muted playsinline preload="auto" tabindex="-1"></video>
+        <div id="enne"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="riba ala">
+    <button class="nupp" id="tagasi" type="button">← Tagasi</button>
+    <button class="nupp pea" id="edasi" type="button">Edasi →</button>
+    <button class="nupp lame" id="korda" type="button">Korda</button>
+    <span id="loendur"></span>
+    <span id="klahvid">Klaviatuuril: → edasi, ← tagasi, R kordab</span>
+  </footer>
+</div>
+<script src="katex/katex.min.js"></script>
+<script src="andmed.js"></script>
+<script src="liigu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

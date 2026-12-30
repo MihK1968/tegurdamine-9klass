@@ -1,0 +1,141 @@
+/* Värvid ja mõõdud: ehitus/stiil.py ja slide-designer'i lähteülesanne.
+   Tegurite värvid ja punane on ainult valemites ja joonistel, mitte nuppudel. */
+:root { --navy: #12294B; --tekst: #1A1D21; --vana: #3A3F46; --hall: #5A626D; --joon: #D9DDE2; --pind: #F1F3F5; --F: 640px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #fff; color: var(--tekst); font: 18px/1.45 Arial, "Helvetica Neue", Helvetica, sans-serif; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+a { color: var(--navy); }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+.nupp { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0 20px; border: 1.5px solid var(--navy); border-radius: 6px; background: #fff; color: var(--navy); font: bold 18px/1 Arial, Helvetica, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.nupp:hover { background: var(--pind); }
+.nupp.pea { background: var(--navy); color: #fff; min-width: 168px; }
+.nupp.pea:hover { background: #1D3C6B; }
+#edasi { width: 272px; }                 /* sama lai igal sammul: loendur ei nihku */
+.nupp.lame { border-color: transparent; font-weight: normal; font-size: 16px; padding: 0 12px; }
+.nupp:disabled, .nupp[aria-disabled="true"] { color: #6A7280; border-color: var(--joon); background: #fff; cursor: default; }
+
+/* ------------------------------------------------ lahenduse vaade */
+#opi { height: 100vh; height: 100dvh; display: grid; grid-template-rows: 56px minmax(0, 1fr) 72px; overflow: hidden; }
+.riba { display: flex; align-items: center; gap: 12px; padding: 0 24px; min-width: 0; }
+.riba.yla { border-bottom: 1px solid var(--joon); padding: 0 12px; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; }
+#koju { justify-self: start; }
+.korval { justify-self: end; }
+.riba.ala { border-top: 1px solid var(--joon); }
+.riba h1 { font-size: 18px; line-height: 1.2; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.korval { display: flex; }
+#loendur { font-size: 18px; margin-left: 12px; white-space: nowrap; }
+#klahvid { font-size: 14px; color: var(--hall); margin-left: auto; }
+/* Liikuva sammu peatused: tehtud (täidetud) ja tulemas (tühi); klipi peatus on ruut; viimati tehtud peatuse ümber on rõngas */
+.tapid { display: inline-flex; gap: 6px; align-items: center; margin-left: 14px; vertical-align: 1px; }
+.tapid i { width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid #4D4D4D; border-radius: 50%; }
+.tapid i.klipp { border-radius: 1px; }
+.tapid i.tehtud { background: #4D4D4D; }
+.tapid i.praegu { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #12294B; }
+
+#lava { display: grid; grid-template-columns: minmax(0, 640px) var(--F); justify-content: center; column-gap: 32px; padding: 24px; min-height: 0; }
+#vasak { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+#ylesanne { flex: none; padding: 0 16px 16px 20px; font-size: 20px; line-height: 1.5; }
+#ylesanne .katex { font-size: 30px; }
+#ylesanne .terve { white-space: nowrap; }
+#ylesanne.tekstiline { font-size: 18px; }
+#ylesanne.tekstiline .katex { font-size: 24px; }
+#sammud { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; position: relative; border-top: 1px solid var(--joon); }
+.samm { padding: 12px 16px 14px 16px; border-left: 4px solid transparent; color: var(--vana); }
+.samm + .samm { border-top: 1px solid var(--joon); }
+.samm.vana { cursor: pointer; }
+.samm.vana:hover { border-left-color: var(--joon); }
+.samm.praegu { background: var(--pind); border-left-color: var(--navy); color: #000; }
+.samm h2 { font-size: 18px; line-height: 1.35; }
+.samm p { max-width: 450px; }          /* kuni 60 tähemärki reas */
+.samm .katex { font-size: 1.1em; }
+.samm p .katex { white-space: nowrap; }
+.valem { display: flex; flex-wrap: wrap; align-items: baseline; margin: 6px 0; font-size: 24px; line-height: 1.5; }
+.valem .katex { font-size: 1em; }
+.valem span.osa + span.osa { margin-left: .28em; }
+.valem .murre { flex-basis: 100%; height: 0; }   /* ahel murtakse siit alati: järgmine osa algab uuelt realt */
+.valem .silt { font-size: 18px; margin-right: 10px; }
+.vastus { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--joon); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-weight: bold; }
+.vastus .valem { margin: 0; font-weight: normal; }
+#algus { padding: 16px 20px; }
+#algus p { max-width: 450px; margin-bottom: 12px; }
+#algus .valem { min-height: 48px; margin: 0; }
+
+/* Vasaku paani liikumine (liigu.js): lendavad koopiad on eraldi kihis, et kerimisaken neid ei lõikaks. */
+#vasak { position: relative; }
+.samm, #ylesanne { position: relative; }
+/* Kiht lõikab koopiad paani servadest; ülal on lõikepiir 20 px kõrgemal (paani kohal on tühi äär): ülesande valemi ülemised märgid (murru lugeja
+   astendaja) ulatuvad paani ülaservast paar pikslit välja ja nende paisuv koopia jääks muidu ülalt lõigatuks. Kihi enda kast ei muutu. */
+#lennud { position: absolute; inset: 0; overflow: visible; clip-path: inset(-20px 0px 0px 0px); pointer-events: none; z-index: 3; }
+.lend { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity;
+  --halo: #F1F3F5;                                 /* 3 px ümbris kohaliku tausta värvi: koopia alt paistev kiri ei sega */
+  text-shadow: 3px 0 0 var(--halo), -3px 0 0 var(--halo), 0 3px 0 var(--halo), 0 -3px 0 var(--halo), 2px 2px 0 var(--halo), -2px 2px 0 var(--halo), 2px -2px 0 var(--halo), -2px -2px 0 var(--halo); }
+/* Märk, mis on teise märgi peale trükitud (≠ kaldkriips võrdusmärgi peal), halot ei saa: muidu kataks kriipsu ümbris võrdusmärgi keskosa. */
+.lend .rlap > .katex-inner, .lend .llap > .katex-inner, .lend .clap > .katex-inner { text-shadow: none; }
+/* Peidetud 1 (x = 1·x, −(…) = −1·(…)) on punane, kuni samm on praegune; järgmise sammu alguses võtab rea värvi. Värvilise teguri sees värvib seda mootor. */
+.samm.praegu [data-p]:not([data-v] [data-p]) { color: #9D2B2B; }
+.samm:not(.praegu) [data-p] { transition: color .15s; }
+.samm [data-p].p-naita { color: #9D2B2B; transition: none; }   /* varasema rea peidetud 1, millest praeguse sammu 1 tuleb (liigu.js, rõhk märkega p) */
+@media (prefers-reduced-motion: reduce) { .samm [data-p] { transition: none; } }
+.samm .v-ootel, .samm .v-ootel * { color: #000 !important; }   /* värviline tegur, mida ei ole veel leitud või mis ei ole veel valmis (tühjad sulud): rea värvi (liigu.js: rõhk märkega v, osa märkega v) */
+.samm.praegu .v-ootel [data-p], .samm.praegu .v-ootel [data-p] * { color: #9D2B2B !important; }   /* peidetud 1 pooleli teguri sees jääb punaseks */
+.samm.praegu .v-tint [data-p] { color: #9D2B2B; }                  /* valmis tegur, mis on ise rea värvi (vahetulemus): peidetud 1 jääb punaseks, kuni samm on praegune */
+.eel-peidus { opacity: 0; }                                        /* osa, mille esimene märk või äärmised sulud on ette toodud: ülejäänud sisu on veel peidus (liigu.js, märge e) */
+.joon.labi { background: #9D2B2B; }                                /* taandatud tegur on läbi kriipsutatud */
+.sona { display: inline-block; position: relative; z-index: 1; }
+.joon { position: absolute; height: 2px; background: #4D4D4D; transform-origin: 0 50%; pointer-events: none; }   /* rõhujoon: sama joon sõna ja valemi osa all */
+.sona > .joon { left: 0; right: 0; top: calc(100% + 1px); }
+
+#parem { width: var(--F); }
+#allkiri { height: 36px; line-height: 24px; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#klipp { position: relative; width: var(--F); height: calc(var(--F) * 0.84375); background: #fff; outline: 1px solid var(--joon); overflow: hidden; cursor: pointer; touch-action: pan-y; }
+#klipp > * { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+#klipp > .ees { visibility: visible; }
+#enne { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 40px; background: #fff; text-align: center; font-size: 18px; color: var(--vana); }
+#enne .valem { justify-content: center; font-size: 40px; color: #000; }
+#enne .valem.pikk { font-size: 26px; }
+
+.lao #lava { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: 16px; padding: 16px 24px; }
+.lao #parem { order: -1; justify-self: center; }
+.lao #vasak { width: min(100%, 680px); justify-self: center; }
+.lao #klahvid { display: none; }
+.lao #ylesanne { padding-bottom: 8px; }
+@media (max-width: 620px) {
+  .riba.ala { gap: 8px; padding: 0 12px; }
+  .riba.ala .nupp { padding: 0 12px; }
+  .nupp.pea { min-width: 104px; }
+  #edasi { width: auto; }
+  #korda, .korval { display: none; }
+  .lao #lava { padding: 12px; }
+}
+
+/* ------------------------------------------------ avaleht */
+#avaleht { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 48px; align-items: start; }
+.teemad { position: sticky; top: 24px; }
+.teemad h2 { font-size: 14px; color: var(--hall); font-weight: normal; margin-bottom: 8px; }
+.teemad li { padding: 7px 0 7px 12px; border-left: 3px solid var(--joon); color: var(--hall); font-size: 16px; line-height: 1.35; }
+.teemad li small { display: block; font-size: 14px; }
+.teemad li.valmis { border-left-color: var(--navy); color: #000; }
+.teemad li.valmis b { color: var(--navy); }
+.sisu h1 { font-size: 34px; line-height: 1.15; color: var(--navy); }
+.sisu > p { max-width: 62ch; margin-top: 10px; }
+.jatka { margin-top: 20px; }
+.peatykk { margin-top: 44px; font-size: 22px; color: var(--navy); }
+.osa-plokk { margin-top: 22px; }
+.osa-plokk h3 { font-size: 18px; }
+.osa-plokk h3 span { font-weight: normal; color: var(--hall); font-size: 16px; margin-left: 10px; }
+.loend { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 24px; }
+.loend.lai { grid-template-columns: minmax(0, 1fr); }
+.kirje { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px; border-top: 1px solid var(--joon); color: var(--tekst); text-decoration: none; font-size: 16px; line-height: 1.35; }
+.kirje:hover { background: var(--pind); }
+.kirje .nr { font-weight: bold; color: var(--navy); min-width: 30px; }
+.kirje .lyhi { flex: 1; min-width: 0; overflow: hidden; }
+.kirje .lyhi .katex { font-size: 1.12em; }
+.kirje .tehtud { color: var(--navy); font-size: 14px; white-space: nowrap; }
+.tase { color: var(--hall); font-size: 14px; letter-spacing: 1px; white-space: nowrap; }
+@media (max-width: 900px) {
+  #avaleht { grid-template-columns: minmax(0, 1fr); padding-top: 20px; }
+  .teemad { position: static; order: 2; margin-top: 48px; }
+}
